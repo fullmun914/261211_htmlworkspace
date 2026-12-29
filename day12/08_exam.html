@@ -13,7 +13,78 @@
         
         <button id="lottoRandom">당첨번호 7자리 생성</button>
         <h1 id="lottoResult">당첨번호 랜덤</h1>
+        <button id="resultBtn">당첨 여부</button>
+        <h1 id="printResult">당첨여부 출력</h1>
     </fieldset>
-    <h1 id="printResult">당첨여부 출력</h1>
+
+    <script>
+        let userNum ='';
+        let comNum ='';
+        let prnComNum = [];
+        let rnk='';
+        document.getElementById('makeRandom').addEventListener('click',()=>{
+            userRandom();
+            document.getElementById('result').innerText=userNum;
+        });
+        document.getElementById('lottoRandom').addEventListener('click',()=>{
+            comRandom();
+            document.getElementById('lottoResult').innerText=prnComNum;
+        });
+        document.getElementById('resultBtn').addEventListener('click',()=>{
+            rank(userNum,comNum);
+            document.getElementById('printResult').innerText=rnk;
+        })
+        function userRandom(){
+            let userSet = new Set();
+            while(userSet.size<6){
+                userSet.add(Math.floor(Math.random()*45)+1);
+            }
+            userNum = Array.from(userSet);
+            console.log(userNum);
+            
+        }
+        function comRandom(){
+            let comSet = new Set();
+            while(comSet.size<7){
+                comSet.add(Math.floor(Math.random()*45)+1);
+            }
+            comNum = Array.from(comSet);
+            let i=0;
+            while(i<comNum.length){
+                prnComNum[i]=comNum[i];
+                i++;
+            }
+            prnComNum[comNum.length-1]='{'+comNum[comNum.length-1]+'}';
+            console.log(prnComNum);
+        }
+        function rank(user, com){
+            let match = 0;
+            let match2 = false;
+            for(let i of user){
+                for(let j of com){
+                    if(!(j==com[com.length-1])){
+                        if(i==j){
+                            match+=1;
+                        }
+                    }else{
+                        if(i==j){
+                            match2=true;
+                        }
+                    }
+                }
+            }
+            switch(match){
+                case 6: rnk = '축 1등~!!'; break;
+                case 5: if(match2=true){rnk = '축 2등~!!'}else{rnk = '축 3등~!!'}; break;
+                case 4: rnk = '축 4등~!!'; break;
+                case 3: rnk = '축 5등~!!'; break;
+                default: rnk='꽝..';break;
+            }
+            console.log(match);
+            
+        }
+
+
+    </script>
 </body>
 </html>
