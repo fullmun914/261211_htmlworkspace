@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 
+        이름, 국, 영, 수 점수를 입력받아 계산 버튼 클릭
+        합계, 평균, 평균이 80 넘어가면 합격, 아니면 붑ㄹ합격
+
+        점수들이 문자, 공백, 0~100이 아니면 alter창으로 안내(다시 입력하세요)
+        잘못된 입력값을 지우고 다시 포커스 맞춤
+    -->
+    <fieldset>
+        <legend>성적표</legend>
+        이름 : <input type="text" id="name" placeholder="name..."><br>
+        국어 : <input type="text" id="kor" placeholder="kor...">점<br>
+        영어 : <input type="text" id="eng" placeholder="eng...">점<br>
+        수학 : <input type="text" id="math" placeholder="math...">점<br>
+        <button id="cal">계산</button>
+    </fieldset>
+    <h1 id="printResult"></h1>
+
+
+    <!-- 선생님 -->
+    <!-- <script>
+        document.getElementById('btn').addEventListener('check',clickEvent);
+        function isBlank(value) {
+            return value == null || value.trim() === '' || value == undefined;
+        }
+        function clickEvent() {
+            const name = document.getElementById('name');
+            const kor = document.getElementById('kor');
+            const eng = document.getElementById('eng');
+            const math = document.getElementById('math');
+            if (check(kor.value, 'kor') && check(math.value, 'math') && check(eng.value, 'eng')) {
+                let kor1 = Number(kor.value);
+                let eng1 = Number(eng.value);
+                let math1 = Number(math.value);
+
+                let sum = kor1 + eng1 + math1;
+                let avg = (sum / 3).toFixed(2);
+                let pass = avg >= 80 ? "pass" : "nonpass";
+
+                document.getElementById('ul').innerHTML =
+                `<li>합계 : $(sum)</li>
+                <li>평균 : $(avg)</li>
+                <li>pass : $(pass)</li>`;
+
+                name.value='';
+                kor1.value='';
+                eng1.value='';
+                math1.value='';
+                name.focus();
+
+            }else{
+                // 다음 학생 입력 시 조건이 맞지 않으면 이전 학생 지우기
+                document.getElementById('ul').innerHTML='';
+            }
+        }
+        function check(num, id) {
+            if (isBlank(num)) {
+                alert("숫자가 입력되지 않았습니다. 다시 입력해주세요.");
+                document.getElementById(id).focus();
+                return false;
+            // } else if (isNaN(num)) { -> 아래와 같음 (NaN인지 확인 -> 맞으면 true)
+            } else if (!Number(num)) {
+                alert("잘못 입력된 값입니다. 다시 입력해주세요.");
+                document.getElementById(id).value = '';
+                document.getElementById(id).focus();
+                return false;
+            } else {
+                num = Number(num);
+                if (num < 0 || num > 100) {
+                    alert(num + " 0~100사이의 값을 입력해주세요");
+                    document.getElementById(id).value = '';
+                    document.getElementById(id).focus();
+                    return false;
+                }
+            }
+            return false;
+        }
+    </script> -->
+
+
+    <script>
+        const name = document.getElementById('name');
+        const kor = document.getElementById('kor');
+        const eng = document.getElementById('eng');
+        const math = document.getElementById('math');
+        let ok = "false";
+        function check(ins) {
+            let valIns = Number(ins.value);
+            if (ins.value.trim() == '' || valIns < 0 || valIns > 100) {
+                alert(ins.id + "점수가 잘못 입력되었습니다. 다시 입력해주세요");
+                ins.value = '';
+                ins.focus();
+                return false;
+            } else {
+                return true;
+            }
+        }
+        document.getElementById('cal').addEventListener('click', () => {
+            // let inKor = kor.value;
+            // let inEng = eng.value;
+            // let inMath = math.value;
+            let getName = name.value;
+            if (check(kor) && check(eng) && check(math)) {
+                let getKor = Number(kor.value);
+                let getEng = Number(eng.value);
+                let getMath = Number(math.value);
+                let result = "";
+                let sum = getKor + getEng + getMath;
+                let avg = (sum / 3).toFixed(2);
+                let pass = "";
+                if (avg >= 80) {
+                    pass = "합격";
+                } else {
+                    pass = "불합격";
+                }
+                document.getElementById('printResult').innerHTML =
+                    `이름 : ${getName}<br>
+                    국어점수 : ${getKor}점<br>
+                    영어점수 : ${getEng}점<br>
+                    수학점수 : ${getMath}점<br>
+                    점수합계 : ${sum}점<br>
+                    점수평균 : ${avg}점<br>
+                    합격여부 : ${pass}`;
+            }
+        }
+
+
+            // if(!(inKor.trim(" ")&&inKor>=0&&inKor<=100)){
+            //     alert("국어점수가 잘못 입력되었습니다. 다시 입력해주세요");
+            //     kor.value='';
+            //     kor.focus();
+            //     check=true;
+            // }
+            // if(!(inEng.trim(" ")&&inEng>=0&&inEng<=100)){
+            //     alert("영어점수가 잘못 입력되었습니다. 다시 입력해주세요");
+            //     inEng='';
+            //     eng.focus();
+            //     check=true;
+            // }
+            // if(!(inMath.trim(" ")&&inMath>=0&&inMath<=100)){
+            //     alert("수학점수가 잘못 입력되었습니다. 다시 입력해주세요");
+            //     inMath.value='';
+            //     math.focus();
+            //     check=true;
+            // }
+
+        )
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>날짜 관련 함수</h1>
+    <!-- 
+        new Date() : 오늘 날짜 리턴
+        getFullYear() : 연도 리턴
+        getMonth()+1 : 월 리턴(0부터 시작이라 1 추가)
+        getDate() : 일 리턴(1~31)
+        getDay() : 요일 리턴(0(일요일)부터)
+        toDateString() : 요일 월 일 년도 리턴
+        toLocaleDateString() : 년.월.일.
+        toLocaleDateString() : 년.월.일. 시간
+        getHour() / getMinute() / getSecond() : 시 분 초 리턴
+    -->
+
+    <script>
+        let today = new Date();
+        console.log(today);
+        console.log(today.getFullYear());
+        console.log(today.getMonth()+1+"월");
+        console.log(today.getDate()+"일");
+        console.log(today.getDay());
+        console.log(today.getHours()+"시");
+        console.log(today.toDateString());
+        console.log(today.toLocaleDateString());
+        console.log(today.toLocaleString());
+        console.log(today.toString());
+        console.log(today);
+    </script>
+</body>
+</html>

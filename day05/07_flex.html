@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="reset.css">
+    <style>
+        body{
+            background:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.6)), url(../img/배경1.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: white;
+        }
+        .header{
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            margin: 20px;
+        }
+        .logo{
+            font-size: 20px;
+            font-weight: 700;
+        }
+        ul{
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            margin: 0;
+        }
+        a{
+            padding-left: 20px;
+            text-decoration: none;
+        }
+        a:visited{
+            color: white;
+            text-decoration: none;
+        }
+        a:hover{
+            color: yellow;
+        }
+        .center{
+            width: 550px;
+            font-size: 40px;
+            font-weight: 700;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        button{
+            width: 130px;
+            height: 40px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 10px;
+            border: 0;
+            margin-top: 30px;
+            background-color: white;
+            transition: 0.5s;
+            cursor: pointer;
+        }
+        button:hover{
+            background-color: yellow;
+            columns: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">DESIGN</div>
+        <ul class="menu">
+            <li><a href="">HOME</a></li>
+            <li><a href="">LOGIN</a></li>
+            <li><a href="">SIGNUP</a></li>
+            <li><a href="">BOARD</a></li>
+        </ul>
+    </div>
+    <div class="center"><p>Welcome to Front-End World</p>
+        <button type="submit">Learn More</button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        정규규표현식(Regular Expression) : RegExp / RegEx
+    </h1>
+
+    <!-- 
+        - 정규표현식 : 문자 내에서 특정한 내용을 찾거나, 대체, 발췌 하는데 사용
+        - RegExp / RegEx
+        - 특정 데이터를 탐색하거나 확인, 존재여부 확인 쉽게 파악하기 위한 규칙
+        - 주로 데이터 분석과 같은 분야에서 주로 쓰임
+        - 웹분야에서는 password, email, phone, 첨부파일 규칙, 회원가입 규칙 정도만 사용
+        - 다른 언어에서도 정규표현식은 같은 방식으로 사용
+        - 알아두면 도움 됨
+        https://inpa.tistory.com/ => 정규표현식 검색
+    -->
+
+    <!-- 
+        /regExp/flag => /     / => 시작기호, 끝기호
+        regExp => 정규표현식 패턴, flag => 옵션
+        - ('str').match(/regExp/) : str에 매칭되는 항목들이 배열로 리턴, 없으면 null
+        - ('str').replace(/regExp/, 'changeStr') : str 문자열이 정규식에 맞는지 체크
+            true가 되면 changeStr로 변경(최초 1회) : 전채 변경은 flag 옵션 사용
+        - ('str').split(/regExp/) : 정규식에 매칭되는 항목을 기준으로 나누어 배열로 리턴
+        - (/regExp/).test(str) : str 문자열에 정규식에 맞는지 체크 true / false
+    -->
+
+    <!-- 
+        정규표현식 작성법
+        - flag : 정규표현식에서 사용되는 플래그(옵션)
+        i : 대소문자 구분 X / g : 전역 검색 / m : 줄바꿈 포함
+
+        패턴 문자열
+        a-zA-Z : 영어 대소문자 / ㄱ-ㅎ가-힣 : 한글 / 0-9 : 숫자
+        . > 모든 문자열(숫자, 한글, 영어, 특수문자, 공백) -> 줄바꿈X
+        특수문자는 내가 허용하는 모든 특수문자 나열(!@#$%^&*()_+)
+
+        \d : 숫자   \D : 숫자 아닌 것
+        \s : 공백   \S : 공백이 아닌 것
+        \w : 영숫자  \W : 영숫자 아닌 것
+        \윽수기호
+
+        검색 패턴
+        | : or
+        ex) (jpg|png|gif)$
+        [] : or의 묶음
+            ex) [jpg] -> j또는 p또는 g
+            
+            /abc/ : 'abc'를 포함하는
+            /[abc]/ : 'a', 'b', 'c'중 하나를 포함하는
+            /[a-z+]/ : a-z까지 중 하나를 포함하고 있는(+ : 하나 이상)
+            /[^abc]/ : 'a', 'b', 'c'는 제외
+
+            {min, max} : min-max 까지 글자수 제한(min 이상 max 미만)
+            /^ : 시작
+            $/: 끝
+
+            - 그림파일만 허용 : (.jpg .gif .bmp .png)
+             -> /^\.jpg|gif|bmp|png)$/
+    -->
+
+    <script>
+        let testStr = "This is JavaScript Regular Expression"
+        console.log(testStr.match(/is/g)); //배열로 리턴
+        console.log(testStr.match(/is/g).length); //매치되는 갯수
+        
+        
+        if(testStr.match(/is/g)){
+            console.log("is 문장이 존재");
+        }else{
+            console.log("is 문장이 존재하지 않음");
+        }
+
+        console.log((/is/g).test(testStr));
+
+        const fileName = ['abc.gif', 'main.java', 'main.jpg', 'test.png', 
+            'abc.txt', 'test.doc', 'sample.pdf', 'code.js'];
+        // 이미지파일(gif, jpg, png)과 그 외 파일
+
+        console.log(fileName[0].match(/\.(gif|jpg|png|bmp|jpeg)$/i));
+        
+        const imagefiles = [];
+        const otherfiles = [];
+
+        // 배열 -> for
+        console.log("배열 -> for");
+        
+        for(let fName of fileName){
+            if(fName.match(/\.(gif|jpg|png|bmp|jpeg)$/i)){
+                imagefiles.push(fName);
+            }else{
+                otherfiles.push(fName);
+            }
+        }
+        console.log(imagefiles);
+        console.log(otherfiles);
+        
+        // filter
+        console.log("filter");
+        const imagefiles2 = fileName.filter(f=>f.match(/\.(gif|jpg|png|bmp|jpeg)$/i));
+        const otherfiles2 = fileName.filter(f=>!f.match(/\.(gif|jpg|png|bmp|jpeg)$/i));
+        
+        console.log(imagefiles2);
+        console.log(otherfiles2);
+       
+        // reduce -> 누적(텍스트 누적)
+        const result = fileName.reduce((acc, file)=>{
+            if(file.match(/\.(gif|jpg|png|bmp|jpeg)$/i)){
+                acc.image.push(file);
+            }else{
+                acc.other.push(file);
+            }
+            return acc;
+        },{image:[], other:[]});
+
+        console.log(result);
+        
+
+        
+
+    </script>
+</body>
+</html>

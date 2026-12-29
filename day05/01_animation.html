@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>animation</title>
+    <style>
+        .ani {
+            height: 100px;
+            font-size: 20px;
+            animation-name: scaleFont;
+            animation-duration: 3s;
+            animation-iteration-count: 3;
+        }
+        @keyframes scaleFont {
+           from {
+                font-size: 20px;
+            }
+            50% {
+                font-size: 50px;
+                color: red
+            }
+            to {
+                font-size: 20px;
+                color: black
+            }
+        }
+        @keyframes move {
+            from{margin-left : 10px;}
+            50%{margin-left : 300px;}
+            to{margin-left : 10px;}
+        }
+        .box{
+            width: 100px;
+            height: 100px;
+            background-color: deepskyblue;border-radius:50%;
+            margin-left: 10px;
+            animation: move 5s 3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ani">animation</div>
+    <div class="box"></div>
+</body>
+
+</html>

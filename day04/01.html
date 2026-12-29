@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .menu-box{
+            width: 200px;
+            float: left;
+        }
+        .menu-box>a{
+            display: block;
+            height: 50px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            /* 세로 가운데 정렬 : 컨텐츠 레벨이 아닌 글자 레벨에서도 사용 가능 */
+            align-content: center;
+            border: 1px solid black;
+            color: black;
+            border-bottom: none;
+        }
+        .menu-box>.end{
+            border-bottom: 1px solid black;
+        }
+        .menu-box>a:hover{
+            background-color: yellow;
+        }
+        .image-box{
+            width: calc(100% - 220px);
+            height: 700px;
+            float: right;
+            background-color: blue;
+            background-image: url(../image/back3.png);
+            background-position: center;
+            background-size: cover;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="menu-box">
+            <a href="">menu1</a>
+            <a href="">menu2</a>
+            <a href="">menu3</a>
+            <a href="" class="end">menu4</a>
+        </div>
+        <div class="image-box"></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* .naver{
+            width: 100px;
+            height: 50px;
+            color: rgb(226, 43, 165);
+            background-color: rgb(147, 203, 255);
+        }
+        .go{
+            width: 100px;
+            height: 50px;
+            color: rgb(83, 121, 228);
+            background-color: yellowgreen;
+        }
+        .go>A{
+            color: chocolate;
+        } */
+        #naver{
+            color: chartreuse;
+        }
+        #google{
+            color: rgb(35, 47, 218);
+        }
+        #youtube{
+            color: rgb(255, 0, 0);
+        }
+        a{
+            text-decoration: none;
+        }
+        a:hover{
+            text-decoration: underline;
+        }
+        a:link{
+            color: black;
+        }
+        a:visited{
+            color: goldenrod;
+        }
+    </style>
+</head>
+<body>
+   <a href="http://naver.com" target="_blank" class="naver"> <div>naver</div></a>
+   <div><a href="http://google.com" class="go">google</a></div>
+
+   <!-- 네이버, 구글, 유튜브 div로 만들어 각 사이트에 연결되기 하고 객체 글자에 다르게 만들기 -->
+    <a href="http://naver.com" id="naver" target="_blank"><div>네이버</div></a>
+    <a href="http://google.com" id="google" target="_blank"><div>구글</div></a>
+    <a href="http://youtube.com" id="youtube" target="_blank"><div>유튜브</div></a>
+
+    <style>
+        ol li:nth-child(even){
+            color: blue;
+        }
+        ol li:nth-child(3n){
+            color: brown;
+        }
+        ol>li:first-child, li:last-child{
+            font-weight: 700;
+        }
+    </style>
+    <ol>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+        <li>hello css!!!</li>
+    </ol>
+</body>
+</html>

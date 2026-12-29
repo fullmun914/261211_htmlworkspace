@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+    confirm창을 띄워 확인버튼을 누르면 printResult 영역에
+    확인 버튼 클릭!! / 취소 버튼 클릭!! 문구 출력
+      -->
+
+      <h1 id="printResult"></h1>
+
+      <script>
+        let ok = confirm("ok?");
+        document.getElementById('printResult').innerText=
+        (ok?`확인 버튼 클릭!!`:`취소버튼 클릭!!`);
+      </script>
+</body>
+</html>

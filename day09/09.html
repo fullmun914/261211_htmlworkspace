@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .b{
+            color: blue;
+            background-color: aliceblue;
+            font-size: 22px;
+        }
+        .b2{
+            color: blue;
+            background-color: aliceblue;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="clickEvent(1)">1번버튼</button>
+    <button onclick="clickEvent(2)">2번버튼</button>
+    <h1 id="printResult"></h1>
+
+    <script>
+        const printResult = document.getElementById('printResult');
+
+        function clickEvent(p1){
+            const color = ["blue","red"];
+
+            printResult.innerHTML=
+             `<span ${color(p1-1)}>${p1}번 클릭!</span>`;     
+        }
+    </script>
+</body>
+</html>

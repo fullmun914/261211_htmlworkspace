@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>string : 가장 많이 다루는 데이터 타입</h1>
+    <!-- 
+        java에서의 string 메서드와 거의 유사
+        - 문자 데이터는 index (0부터 시작)가지고 있음
+        - <br> 대행문자는 문자열 내에서 쓰지 않는게 좋음
+        - length : 문자열의 총 길이(문자열 내에서 공백(띄어쓰기)도 한글자로 인지)
+        - new String() : 객체 타입으로 선언이 가능하지만 잘 쓰지 않음
+
+        추출관련 메서드
+            - substring(start, end), slice(start, end) : start 번지부터 end번지까지 추출(end 미포함)
+            - substr(start, count) : start 번지부터 count 갯수 추출
+        문자 대체 관련 메서드
+            - repalce(str, old, new) : 제일 처음 인지된 하나만 변경
+            - trim() : 공백제거 
+            - charAt(index) / indexOf(str, '문자')
+            - padStart(str 길이, 채울문자) / padEnd
+              980914 - *******
+            - startWith(str, 문자) / endWith : 해당 문자가 앞, 뒤에 존재하는지 확인
+    -->
+    
+    <script>
+        let str = "apple, banana, orange";
+        console.log(str.slice(0,5));
+        console.log(str.slice(7,13));
+        console.log(str.substr(7,6));
+        console.log(str.slice(-6)); // 끝에서부터 추출 가능
+        console.log(str.substring(-6)); // 불가능
+        console.log("-----------------------");
+
+        // 변수명. -> 변수의 자료형에 따라 사용할 수 있는 메서드 목록을 출력
+        // 현 시점에 변수의 타입이 인지되지 않는다면(any) 매서드 표시 X
+
+        let str2="Hello java world~!! java JAVA";
+        // replace : 처음 일치하는 값만 바뀜
+        console.log(str2.replace('java','javaScript'));
+        // replaceAll : 전부변경
+        console.log(str2.replaceAll('java','javaScript'));
+        // replace 정규표현식 가능(RegExp)
+        // java옵션 -> i(대소문자 구분X) g(전역검색) ig(둘다)
+        console.log(str2.replace(/java/ig,'javaScript'));
+
+        let padText="abc";
+        console.log(padText.padStart(10,"-"));
+        console.log(padText.padEnd(10,"-")); //총 자릿수가 10자리 (abc 포함 10글자)
+
+        let rNum = "010202-4123456";
+        let id = rNum.slice(0,rNum.indexOf("-")+2);
+        console.log(id.padEnd(rNum.length,"*"))
+        
+        // 성별(상황연산자)
+        let gender = rNum.substr(rNum.indexOf("-")+1,1);
+        // let gender = rNum.charAt(rNum.indexOf("-")+1); -> 같음
+        console.log((gender==1||gender==3)?"남":"여");//자료형까지 같고싶으면 =세개 
+
+        // 대소문자 변환 toLowCase / toUpperCase
+        console.log("ABC".toLowerCase());
+
+        // ,기준으로 잘라 배열로 출력
+        console.log(str.split(","));
+        
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        null_coalescing 연산자 : 널 병합 연산자, ES2020 버전부터 지원
+    </h1>
+    <!-- 
+        -값이 null, undefineded 인자를 판단하여 해당 값의 대기열 출력 연산자
+    -->
+
+    <script>
+        let m;
+        console.log(m ?? "넓이면 무조건 출력");
+
+    let n = null;
+    console.log(n ?? 'null');
+
+    console.log(" "??'빈문자 가능??');//불가능
+    console.log(Nan ?? 'NaN 가능??'); // 불가능
+    
+    
+   
+        
+    </script>
+</body>
+</html>

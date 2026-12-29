@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* relation 없는 absolute는 body가 기준 */
+        .hi {
+            position: absolute;
+            bottom: 0;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            from {
+                bottom: 0;
+            }
+            25%{
+                bottom: 15px;
+            }
+            50% {
+                bottom: 0%;
+            }
+            75%{
+                bottom:30px;
+            }
+            to {
+                bottom: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hi">hihihi</div>
+</body>
+
+</html>

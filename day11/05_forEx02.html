@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         table, td{
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+<body>
+    <button id="printResult">구구단 출력</button>
+    <div id="gugu"></div>
+
+
+    <!-- 
+    콜백 함수 : 함수 안에서 다른 함수를 호출
+        - 전달 인자(매개변수)로 다른 함수에 전달되는 함수
+        - 콜백함수로 전달할 때 () 붙이면 안됨
+        - 이유는 함수 자체를 참조하여 다른 함수에게 전달하는 역할을 하기 위해
+        -()를 붙이면 함수가 즉시 실행되어 버리지만, ()를 붙이지 않고 전달만 하면
+         함수 객체를 전달하여 콜백 함수가 넘겨받은 함수를 원하는 시점에 실행할 수 있게 됨
+
+         - ()가 있을 때 : 즉시 실행되어 반환값 전달
+         - ()가 없을 때 : 함수 그 자체(함수 객체)가 전달
+    -->
+    <script>
+        document.getElementById('printResult').addEventListener('click',()=>{
+            let dan = '';
+            let result ='';
+            
+            for(let i=2;i<=9;i++){
+                dan += `<td> ${i}단 </td>`;
+            }
+            for(let i=1;i<=9;i++){
+                result+=`<tr>`;
+                for(let j=2;j<=9;j++){
+                    result += `<td> ${j} X ${i} = ${j*i} </td>`; 
+                }
+                result+=`</tr>`;
+            }
+            gugu.innerHTML=
+            `<table>${dan+result}</table>`;
+        })
+    </script>
+</body>
+</html>

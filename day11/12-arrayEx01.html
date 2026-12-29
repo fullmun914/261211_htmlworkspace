@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>가위 바위 보 게임을 10번하여 승률 출력</h1>
+    <button  id="print">승률 출력</button>
+    <h3 id="persent"></h3>
+    <ol id="result"></ol>
+    <h3 id="h3"></h3>
+
+
+    <!-- 선생님 코드 -->
+
+    <!-- <script>
+        const play =['가위','바위','보'];
+        document.getElementById('btn').addEventListener('click',clickEvent);
+
+        function clickEvent(){
+            let win =0;
+            let draw =0;
+            let lose =0;
+            let str='';
+            for(let i=0;i<10;i++){
+                let palyer = randomNumber();
+                let com = randomNumber();
+                let result = getWinner(player, com); //결과
+
+                console.log(`player : ${play[player]} / com : ${play[com]} => ${result}`);
+                str+=`<li>player : ${play[player]} / com : ${play[com]} => ${result}</li>`
+
+                if(result =='win'){
+                    win++;
+                }else if(result=='lose'){
+                    lose++;
+                }else{
+                    draw++;
+                }
+            }
+            document.getElementById('ol').innerHTML=str;
+            document.getElementById('h3').innerText=
+            `win : ${win} / draw : ${draw} / lose : ${lose} `;
+            document.getElementById('result').innerText = ((win/(10-draw))*100).toFixed(2) ;
+        } -->
+
+        // 승 무 패 리턴 함수
+        function getWinner(player,com){
+            if(player == com){
+                return 'draw';
+            }else{
+                if((player ==0&& com == 2)||(player==1 && com ==0)||(player==2&&com==1)){
+                    return 'win';
+                }else{
+                    return 'lose';
+                }
+            }
+        }
+
+        // 랜덤수를 리턴하는 함수
+        function randomNumber(){
+            return Math.floor(Math.random*3);
+        }
+    </script>
+
+
+    <script>
+        let result = '';
+        let hand = '';
+        let str='';
+        let win = 0;
+        let draw = 0;
+        let lose = 0;
+        
+        function rsp(num){
+            if(num==0){
+                hand = "가위";
+            }else if(num==1){
+                hand ="바위";
+            }else{
+                hand ="보";
+            }
+            return hand;
+        }
+        function game(player, com){
+            if(player==com){
+                draw++;
+                result = 'draw';
+            }else if(com+1==player || (com==2&&player==0)){
+                win++;
+                result = 'win';
+            }else{
+                lose++;
+                result = 'lose';
+            }
+        }  
+        
+        document.getElementById('print').addEventListener('click',()=>{
+            for(let i=0; i<10; i++){
+                let com = Math.floor(Math.random()*3);
+                let player = Math.floor(Math.random()*3);
+                game(player, com);
+                str+=`<li>player : ${rsp(player)} / com : ${rsp(com)} => ${result}</li>`;
+            }
+            document.getElementById('result').innerHTML=str;
+            str='';
+            document.getElementById('persent').innerText=`승률은 ${((win/(10-draw))*100).toFixed(2)}%입니다.`;
+            document.getElementById('h3').innerText=`win ${win} / lose ${lose} / draw ${draw}`;
+            win='';
+            lose='';
+            draw='';
+        })
+    </script>
+</body>
+</html>

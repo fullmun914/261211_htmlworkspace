@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>점수 합계, 평균 계산기</title>
+</head>
+<body>
+    <!-- 
+        이름, 국어, 영어, 수학점수 입력받아 계산 버튼 클릭
+        ul->li 이름과 점수 입력하고 합계, 평균 같이 출력
+        Number() : String -> 숫자로 변경할 수 있는 모든 값 / 정수 + 실수
+        parseInt() : 정수만 변경
+        (식/변수).toFixed(2) -> 소수점 2자리 남김
+    -->
+    <h1>점수 합계, 평균 계산기</h1>
+    <fieldset>
+        <legend>성적표</legend>
+        이름 : <input type="text" name="name" id="name" placeholder="이름을 입력하세요..."><br>
+        국어점수 : <input type="text" name="kor" id="kor" placeholder="국어점수를 입력하세요..."><br>
+        영어점수 : <input type="text" name="eng" id="eng" placeholder="영어점수를 입력하세요..."><br>
+        수학점수 : <input type="text" name="math" id="math" placeholder="수학점수를 입력하세요..."><br>
+        <button type="button" onclick="clickEvent()">계산하기</button>
+    </fieldset>
+    <ul id="result"></ul>
+
+    <script>
+        const name = document.getElementById('name');
+        const kor = document.getElementById('kor');
+        const eng = document.getElementById('eng');
+        const math = document.getElementById('math');
+
+        function clickEvent(){
+            let numKor = Number(kor.value);
+            let numEng = Number(eng.value);
+            let numMath = Number(math.value);
+
+            let sum = numKor + numEng + numMath;
+            let avg = (sum/3).toFixed(2);
+
+            document.getElementById('result').innerHTML =
+                `<li>이름 : ${name.value}</li>
+                <li>국어점수 : ${kor.value}</li>
+                <li>영어점수 : ${eng.value}</li>
+                <li>수학점수 : ${math.value}</li>
+                <li>합계 : ${sum}</li>
+                <li>평균 : ${avg}</li> `;
+
+            name ='';
+            kor ='';
+            eng ='';
+            math ='';
+
+            name.focus();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div div{
+            border: 0.5px solid black;
+            border-radius: 5px;
+            width: 200px;
+            margin : 15px 0;
+            padding : 10px;
+        }
+        li{
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>향상된 for</h1>
+    <h2>for in / for of</h2>
+    <button id="print">출력</button>
+    <div id="result"></div>
+
+
+    <script>
+        const IU = {
+            name : 'IU',
+            age : 20,
+            addr : 'seoul',
+            playList : ['너랑나', '좋은날', '밤편지']
+        }
+
+        document.getElementById('print').addEventListener('click', ()=>{
+            let profile = '';
+            for(let p in IU){
+                if(p=='playList'){
+                    profile+=`<div> ${p}<ul>`;
+                    for(let ply of IU['playList']){
+                        profile+=`<li>${ply}</li>`;
+                    }
+                    profile+=`</ul></div>`;
+                }else{
+                    profile+=`<div>${p} : ${IU[p]}</div>`;
+                }
+            }
+            result.innerHTML=`${profile}`;
+        })
+    </script>
+</body>
+</html>

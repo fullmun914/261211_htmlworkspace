@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            width: 300px;
+            height: 100px;
+            background-color: deepskyblue;
+            animation: skew 1s infinite;
+        }
+        @keyframes translate {
+            from{
+                transform: translate(0,0);
+            }
+            50%{
+                transform: translate(50px,50px);
+            }
+            to{
+                transform: translate(0,0);
+                
+            }
+        }
+        @keyframes scale {
+            from{
+                transform: scale(1,1);
+            }
+            50%{
+                transform: scale(2,2);
+            }
+            to{
+                transform: scale(1,1);
+            }
+        }
+        @keyframes rotate {
+            from{
+                transform: rotate(0);
+            }
+            50%{
+                transform: rotate(180deg);
+            }
+            to{
+                transform: rotate(0);
+            }
+        }
+        @keyframes skew {
+            from{
+                transform: skew(0,0);
+            }
+            50%{
+                transform: skew(10deg,10deg);
+            }
+            to{
+                transform: skew(0,0);
+            }
+        }
+        .font{
+            font-size: 20px;
+            transition: 2s;
+        }
+        .font:hover{
+            font-size: 30px;
+        }
+        /* @keyframes translate {
+            from{
+
+            }
+            50%{
+
+            }
+            to{
+
+            }
+        } */
+    </style>
+</head>
+<body>
+    <!-- <div class="box"></div> -->
+    <div class="font">tramsition</div>
+</body>
+</html>

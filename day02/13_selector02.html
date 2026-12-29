@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        input[type=text]{
+            background-color: aquamarine;
+        }
+        input[type=password]{
+            background-color: cadetblue;
+        }
+        button[type=reset]{
+            color: red;
+        }
+        input::placeholder{
+            color: rgb(197, 197, 197);
+        }
+    </style>
+    <form action="">
+        <div>
+            <label for="id">User ID</label>
+            <input type="text" name="id" id="id" placeholder="ID...">
+        </div>
+        <div>
+            <label for="pw">User PassWord</label>
+            <input type="password" name="pw" id="pw" placeholder="password...">
+        </div>
+        <div>
+            <label for="pin">User Pin</label>
+            <input type="password" name="pin" id="pin" placeholder="인증번호">
+        </div>
+        <button>전송</button>
+        <button type="reset">취소</button>
+    </form>
+</body>
+</html>

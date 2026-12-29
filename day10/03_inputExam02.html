@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>할인 가격 구하기</legend>
+        가격 : <input type="text" name="price" id="price" placeholder="price...">원 <br>
+        할인율 : <input type="text" name="discount" id="discount" placeholder="discount...">% <br>
+        <button type="button" id="btn" onclick="clickEvent()">할인가격 계산</button>
+    </fieldset>
+    <h1 id="printResult"></h1>
+
+    <!-- 가격과 할인율에 따른 지불 금액 구하기 -->
+    <!-- 가격/ 할인율/ 할인금액/ 지불금액 -->
+
+    <script>
+        const price = document.getElementById('price');
+        const discount = document.getElementById('discount');
+
+        function clickEvent(){
+            let resPrice = Number(price.value);
+            let resDiscount = Number(discount.value);
+            let discountPrice = resPrice*resDiscount*0.01;
+            let result = resPrice-discountPrice;
+
+            document.getElementById('printResult').innerHTML =
+                `정상가 : ${resPrice}원 |
+                 할인율 : ${resDiscount}% |
+                 할인 금액 : ${discountPrice}원 |
+                 지불 금액: ${result}원`;
+
+            price.value ='';
+            discount.value='';
+
+            price.focus();
+        }
+    </script>
+
+    <!-- 다른방법 -->
+    <!-- <script>
+        const pay = document.getElementById('price');
+        const rate = document.getElementById('discount');
+        const btn = document.getElementById('btn'); //1개만 선택
+        const btn2 = document.getElementsByTagName('button'); // HTMLCollection 유사배열
+        console.log(btn);
+        console.log(btn2[0]);
+
+        btn.addEventListener('click', function(){
+            let savePrice = Number(pay.value) * (Number(rate.value)/100);
+            let salePrice = Number(pay.value) - savePrice;
+
+            document.getElementById('printResult').innerText = 
+                `가격 : ${pay.value}원 / 할인율 : ${rate.value}% / 할인금액 : ${savePrice}원 / 지불금액 : ${salePrice}원`;
+
+            console.log('id event');
+        })
+
+    </script> -->
+</body>
+</html>

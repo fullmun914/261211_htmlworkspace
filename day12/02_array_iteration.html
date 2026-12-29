@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        array Iteration method : 순환구조에서 사용가능한 메서드
+    </h1>
+
+    <!-- 
+        - array.reduce(callback function(total, value, index, self){},[init]);
+         : reduce(리듀서) 실행시켜, 그 결과값을 total 변수에 누락값을 리턴
+        - array.every(callback function(value(, index, self)){});
+         : callback 함수의 리턴 조건에 모든 배열이 만족하면 true / false (=and)
+        - array.some(callback function(value(, index, self)){});
+         : callback 함수의 리턴 조건을 하나라도 만족하면 true / false (=or)
+        - array.indexOf('str', [start index]);
+         : str이 존재하면 index 리턴 / 없으면 -1 리턴
+        - array.lastIndexOf('str',[start index]);
+         : 뒤에서부터 검색하여 index 리턴
+        - array.find(callback function(vlue, index, self){});
+         : 검색 조건을 만족하는 첫번째 값 리턴
+        - array.findIndex(callback function(value, index, self){})
+         : 검색 조건에 만족하는 첫번째 값의 번지를 리턴
+        - Array.from('객체') : 순서가 있거나 순환구조를 갖고잇는 객체를 배열로 변환
+        - Array.includes('str') : 배열에 str 값이 있으면 true / false
+        - array.keys() : index만 배열로 리턴
+        - array.entries() : index:value 구조로 만들어서 배열에 담아 리턴
+    -->
+
+    <script>
+        const fruits =['apple', 'kiwi', 'banana', 'orange', 'apple', 'mango'];
+
+        let key = fruits.keys();
+        console.log(key); //객체를 리턴하지만 값은 보여주지 않음(Array Iterator{})
+        key.forEach(k => console.log(k));
+        
+        for(let k of key){
+            console.log(k);
+        }
+
+        let entrys = fruits.entries();
+        console.log(entrys);
+        entrys.forEach(v => console.log(v)); //[[index, value],[],[]]
+
+        let index = fruits.indexOf('apple',1); //1번째부터 검색
+        let index2 = fruits.indexOf('aaa',1);
+        console.log(index);//4
+        console.log(index2);//-1
+
+        let b = fruits.includes('apple');
+        console.log(b);
+        
+
+        console.log("---------------------");
+        
+        const arr = [6,8,4,1,5,8,4,2,2,4,7,6];
+
+        let sum = arr.reduce(function(total, value){
+            return total + value;
+        }) //57
+
+        sum = arr.reduce((t,v)=>t+v,100);//초기값 100 ->157
+        console.log(sum);
+
+        // find() : 조건에 맞는 첫번째 값
+        let findArray = arr.find(v=>v>5);
+        console.log(findArray??'없음'); //-> >> 널 변형연산자 (없으면 없음 띄움)
+
+        //every => and / some => or
+        // 모두 짝수인지
+        let even = arr.every(v=>v%2==0);
+        console.log(even);
+
+        let some = arr.some(v=>v%2==0);
+        console.log(some);
+        
+        
+        
+        
+        
+    </script>
+</body>
+</html>

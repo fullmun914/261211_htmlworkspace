@@ -1,0 +1,185 @@
+@import url(/day05/reset.css);
+body{
+    margin: 0;
+}
+.inner{
+    width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    align-items: center;
+}
+ul{
+    list-style: none;
+    margin:0;
+    padding: 0;
+    display: flex;
+}
+.top .inner{
+    font-size: 13px;
+    letter-spacing: -1px;
+    font-weight: 400;
+}
+li{
+    padding: 0;
+    margin: 10px;
+}
+a{
+    color: black;
+    text-decoration: none;
+}
+li.line::before{
+    content: "|";
+    margin-right: 25px;
+}
+.attraction .line a{
+    font-weight: 700;
+    color: #005E3C;
+}
+.login{
+    font-weight: 300;
+}
+.menu{
+    font-size: 18px;
+    border-top: 1px solid rgb(221, 221, 221);
+    border-bottom: 1px solid rgb(221, 221, 221);
+}
+.logo{
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-right: 80px;
+}
+.menu .inner button{
+    border-radius: 99.9rem;
+    padding: 7px 18px;
+    background-color:rgba(255, 255, 255, 0);
+    border: 1px solid #005E3C;
+    color: #005E3C;
+    font-weight: 700;
+}
+.menu .inner ul li{
+    margin: 0 40px;
+}
+.con-box{
+    padding: 120px 0;
+}
+header{
+    position: sticky;
+    top: 0;
+    background-color: white;
+}
+.menu .inner .left{
+    display: flex;
+    text-align: center;
+    align-items: center;
+}
+header .inner .login svg{
+    width: 15px;
+    position: relative;
+    top: -4px;
+    left: -15px;
+}
+header .inner .login svg path{
+    stroke: gray;
+}
+main .slide .inner{
+    background-image: url(../img/민속박물관_이미지/민속박물관_이미지/메인1_max.jpeg);
+    width: 100%;
+    height: 700px;
+    background-size: cover;
+}
+main .slide .inner > div .content{
+    color: white;
+    text-align: left;
+    letter-spacing: -1px;
+    width: 85%;
+}
+.slide .inner .top svg{
+    width: 5em;
+}
+.slide .inner .top .arrow svg path{
+    stroke: white;
+}
+.slide .inner button{
+    background-color: rgba(128, 128, 128, 0.267);
+    border: none;
+    padding: 15px 10px;
+}
+.slide .inner .top{
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+    width: 100%;
+}
+.arrow{
+    height: 100%;
+    padding: 50px;
+}
+.content .title{
+    font-size: 50px;
+    font-weight: 700;
+    padding: 25px 0;
+    margin-top: 180px;
+}
+.content .sub{
+    font-size: 25px;
+    font-weight: 600;
+    padding-bottom: 120px;
+}
+.content{
+    line-height: 1.5;
+}
+.date{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.time{
+    width: 80%;
+    background-color: white;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    font-size: 18px;
+}
+.time li:not(:last-child){
+    margin-right: 60px;
+}
+.time li span{
+    margin-right: 20px;
+}
+.time li strong{
+    font-weight: 600;
+}
+.time svg path:nth-child(2){
+    stroke: #005E3C;
+}
+.detail{
+    background-color: #005E3C;
+    width: 20%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.detail svg path{
+    stroke: white;
+}
+.detail svg, .time svg{
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    margin-right: 8px;
+}
+.inner .title{
+    border-bottom: 2px solid black;
+}
+.special{
+    width: 25%;
+}
+.always{
+    width: 75%;
+}

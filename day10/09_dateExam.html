@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>생년월일 확인</legend>
+        이름 : <input type="text" name="" id="name"><br>
+        주민번호 : <input type="text" name="" id="rNum" placeholder="010101-1234567"><br>
+        <button id="btn">확인</button>
+    </fieldset>
+    <!-- 이름, 생년월일, 나이, 성별 출력 -->
+    <h1 id="printResult"></h1>
+
+    <script>
+        document.getElementById('btn').addEventListener('click',()=>{
+            const name = document.getElementById('name').value;
+            const rNum = document.getElementById('rNum').value;
+            const birth = rNum.slice(0,rNum.indexOf("-"));
+            const getYear = Number(birth.slice(0,2));
+            const age = new Date().getFullYear() 
+            - (rNum.charAt(rNum.indexOf("-"))+1<=3?2000+getYear:1900+getYear);
+            const gender = ((rNum.charAt(rNum.indexOf("-"))+1==1||rNum.charAt(rNum.indexOf("-"))+1==3)?"남":"여");
+            document.getElementById('printResult').innerText = 
+            `
+            이름 : ${name} | 
+            생년월일 : ${birth} | 
+            나이 : ${age} | 
+            성별 : ${gender} | 
+            `;
+        })
+    </script>
+</body>
+</html>

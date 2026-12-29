@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>파일명 확인</legend>
+        파일명 : <input type="text" name="" id="fileName"><br>
+        <button id="btn">확인</button>
+    </fieldset>
+    <h3 id="printResult"></h3>
+
+    <script>
+        // input에서 파일명 확장자 입력받아 확인버튼을 클릭하면확장자명
+        // 이미지 파일인지 아닌지 검사
+        // 이미지 파일이면 "이미지 파일입니다." 초록
+        // 이미지 파일이 아니면 "이미지 파일만 가능합니다." 빨강
+        // .match(/\.(gif|jpg|png|bmp|jpeg)$/i)
+        document.getElementById('btn').addEventListener('click',()=>{
+            let fileType = document.getElementById('fileName').value;
+            let sort='';
+            if(fileType.match(/\.(gif|jpg|png|bmp|jpeg)$/i)){
+                sort = `<span style="color:green";>이미지 파일입니다.</span>`
+            }else{
+                sort = `<span style="color:red";>이미지 파일만 가능합니다.</span>`
+            }
+            
+            document.getElementById('printResult').innerHTML=
+            `${sort}`;
+        });
+    </script>
+</body>
+</html>

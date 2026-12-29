@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>switch</h1>
+    <button id="btn">today</button>
+    <h1 id="printResult"></h1>
+
+    <!-- 오늘 날짜, 요일 출력 -->
+     <!-- 2026. 12. 28 (월) -->
+
+     <script>
+        // 요일이 번호로 출력되면... switch사용
+        document.getElementById('btn').addEventListener('click',()=>{
+            const today = new Date();
+            let str = today.getDay();
+            switch(str){
+                case 1 :
+                    str=' (월)';
+                    break;
+                case 2 :
+                    str=' (화)';
+                    break;
+                case 3 :
+                    str=' (수)';
+                    break;
+                case 4 :
+                    str=' (목)';
+                    break;
+                case 5 :
+                    str=' (금)';
+                    break;
+                case 6 :
+                    str=' (토)';
+                    break;
+                case 0 :
+                    str=' (일)';
+                    break;
+                default: break;
+            }
+            document.getElementById('printResult').innerText =
+            today.toLocaleDateString() + str;
+        })
+     </script>
+</body>
+</html>
