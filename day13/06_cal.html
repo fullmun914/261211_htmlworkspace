@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            background-color: #F7FFE0;
+            border-radius: 20px;
+            padding: 10px;
+            border: 3px solid black;
+            width: 300px;
+        }
+
+        .container h1 {
+            background-color: #9ED3DC;
+            box-shadow: 1px 2px 0px #53939e;
+            border: 1px solid white;
+            border-radius: 20px;
+            text-align: right;
+            padding: 0px 10px;
+        }
+
+        .container .area {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .container .area .C {
+            grid-column: span 4;
+        }
+
+        .container .area button {
+            padding: 20px;
+            font-size: 18px;
+            border: 1px solid white;
+            border-radius: 20px;
+            box-shadow: 1px 2px 0px #CA6180;
+            background-color: #FCB7C7;
+        }
+
+        .container .area button:active {
+            box-shadow: inset 1px 2px 0px #CA6180;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 계산기 -->
+    <div class="container">
+        <h1 id="printResult">0</h1>
+        <div class="area">
+            <button type="button" value="7">7</button>
+            <button type="button" value="8">8</button>
+            <button type="button" value="9">9</button>
+            <button type="button" value="+">+</button>
+
+            <button type="button" value="4">4</button>
+            <button type="button" value="5">5</button>
+            <button type="button" value="6">6</button>
+            <button type="button" value="-">-</button>
+
+            <button type="button" value="1">1</button>
+            <button type="button" value="2">2</button>
+            <button type="button" value="3">3</button>
+            <button type="button" value="*">*</button>
+
+            <button type="button" value=".">.</button>
+            <button type="button" value="0">0</button>
+            <button type="button" value="=">=</button>
+            <button type="button" value="/">/</button>
+
+            <button type="button" value="C" class="C">C</button>
+        </div>
+    </div>
+
+    <!-- 선생님 코드 -->
+    <!-- <script>
+        const printResult = document.getElementById('printResult');
+        let printValue = '';
+        let isResultShow = false; //결과가 표시된 상태인지 확인
+        const regExp = /[\+\-\*\/]/;
+
+        document.querySelector('.container').addEventListener('click', (e) => {
+            // 여러 영역에 이벤트를 씌울때 이벤트 객체 인지된 객체를 매개변수로 받음
+            // console.log('click 이벤트 적용중...');
+            // console.log(e.target); // 클릭한 객체
+
+            // + - * /  => 사칙연산  
+            // string 사칙연산이 존재하는지 regExp
+            // search 패턴을 이용한검색 => 번지를 리턴
+            console.log(e.target.value); // 클릭한 객체에 붙어있는 속성
+            let btnValue = e.target.value;
+
+            // value가 없는 부분 (버튼이 아닌 부분) == undefined
+            if (btnValue == undefined) return;
+
+            // btnValue 숫자 / 기호
+            if (!isNaN(btnValue)) {
+                // 숫자일 경우
+                if (isResultShow) {
+                    // 이전 결과가 있는 상태
+                    // 새로운 계산 시작
+                    printResult = btnValue;
+                    isResultShow = false;
+                } else {
+                    printResult += btnValue;
+                }
+            } else {
+                // 숫자가 아닐경우
+                switch (btnValue) {
+                    case "c":
+                        // 초기화
+                        printValue = '';
+                        printResult.innerText = 0;
+                        return;
+                        break;
+
+                    case ".":
+                        // 숫자뒤에 붙이기...
+                        // 연속 발생 금지
+                        let parts = printValue.split(regExp);
+                        let last = parts.pop();
+                        if (!last.includes('.')) {
+                            // .부터 온다면 0.
+                            printValue += (last.length == 0) ? "0" + btnValue : btnValue;
+                        }
+                        break;
+                    default:
+                        let result=0;
+                        if(btnValue=="="){
+                            result = extractValue(printValue);
+                            // 계산 후 printValue값으로
+                            printValue = result;
+                            isResultShow = true;
+                        }else{
+                            // 이미 결과가 표시된 상태라면 => 이어서 계산
+                            if(isResultShow){
+                                isResultShow = false;
+                            }
+                            // 연산자가 두번 연속 눌릴 경우 => 이전 누른 연산자를 다음 연산자로 교체
+                            // 미지의 문자가 연산자인지 확인
+                            if(/[\+\-\*\/]$/.test(printValue)){
+                                printValue = printValue.slice(0,-1)+btnValue;
+                            }else if(false){
+
+                            }else{
+                                printValue+=btnValue;
+                            }
+                        }
+
+
+                }
+            }
+            printResult.innerText = printValue;
+
+        })
+        function operation(op, numbers) {
+            let num1 = Number(numbers[0]);
+            let num2 = Number(numbers[1]);
+            let result = 0;
+            switch (op) {
+                case '+': result = num1 + num2; break;
+                case '-': result = num1 - num2; break;
+                case '*': result = num1 * num2; break;
+                case '/': if (num2 == 0) {
+                    alert('0으로 나눌 수 없습니다.');
+                    return;
+                }
+                    result = num1 / num2; break;
+                default: break;
+            }
+            // 정수면 true / 실수, NaN, infinity => false
+            return Number.isInteger(result) ? result : result.toFixed(2); //소수점이 있으면 true / false
+
+        }
+
+        console.log(extractValue());
+        function extractValue(strValue) {
+            let num = '123*23';
+            console.log(num);
+            console.log(num.search(regExp));   // 2  => 연산자의 위치
+            console.log(num.split(regExp)); // 연산자를 기준으로 배열로 리턴
+            let op = num.charAt(num.search(regExp));
+            let numbers = num.split(regExp);
+
+            return operation(op, numbers);
+        }
+
+    </script> -->
+
+    <script>
+         let numStack='';
+         let op='';
+         let dotCnt=0;
+         let hasResult=false;
+         // eval -> 보안에 취약하므로 사용X
+         document.querySelector('.container').addEventListener('click',(e)=>{
+             let result = document.getElementById('printResult');
+             // 여러 영역에 이벤트를 씌울떈 이벤트 객체 인지된 객체를 매개변수로 받음
+             // console.log('click 이벤트 적용중...');
+             // console.log(e.target); //클릭한 객체
+             // console.log(e.target.value); //클릭한 객체에 붙어있는 속성
+             let btnValue = e.target.value;
+
+            // value가 없는 곳(버튼이 아닌 곳) == undefined
+            if(btnValue==undefined)return;
+            
+            let calArr=[];
+            const regExp=/[\+\-\*\/]/;
+            // btnValue가 기호/숫자일때
+
+            if(btnValue=='C'){
+                window.location.reload();
+            }
+            if(numStack==''){
+                // if(hasResult&&)
+                if(btnValue=='.'){
+                    numStack+=0;
+                    insert();
+                    dotCnt++;
+                    
+                }else if(!(btnValue==0||isNaN(btnValue))){
+                    insert();
+                }
+            }else{
+                if(isNaN(btnValue)&&!(btnValue=='.')){
+                    if(btnValue=='='){
+                        if(op!=''){         
+                            calArr=numStack.split(regExp);
+                            let num1 = Number(calArr[0]);
+                            let num2 = Number(calArr[1]);
+                            let calResult =0;
+                            switch(op){
+                                case '+' : calResult=(num1+num2).toFixed(2); break;
+                                case '-' : calResult=(num1-num2).toFixed(2); break;
+                                case '*' : calResult=(num1*num2).toFixed(2); break;
+                                case '/' : calResult=num2!=0?(num1/num2).toFixed(2):0; break;
+                            }
+                            result.innerText = calResult;
+                            calArr.splice(0);
+                            dotCnt=1;
+                            numStack='';
+                            op='';
+                            if(calResult!=0){
+                                // numStack=calResult;
+                                hasResult=true;
+                            }else{
+                                dotCnt=0;
+                            }
+                        }
+                    }else if(op!=''){
+                        return;
+                    }else{
+                        op=btnValue;
+                        insert();
+                        dotCnt=0;
+                    }
+                }else{
+                    if(btnValue=='.'){
+                        if(dotCnt==0){
+                            dotCnt++;
+                            insert();
+                        }else{
+                        }
+                    }else{
+                        insert();
+                    }
+                }
+            }
+            function insert(){
+                numStack+=btnValue;
+                result.innerText=numStack;
+            }
+        })
+     </script>
+</body>
+
+</html>

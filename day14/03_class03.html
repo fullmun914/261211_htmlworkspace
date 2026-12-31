@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        생성자 함수 : 클래스 함수화한 형태
+        일반 함수랑, 생성자 함수는 별 차이가 없음
+        - 반드시 new 키워드로 실행
+        - 첫글자 대문자
+    </h1>
+    <script>
+        class PersonClass{
+            constructor(first, last, age, addr){
+                this.firstName = first;
+                this.lastName = last;
+                this.age = age;
+                this.addr = addr;
+            }
+            get personInfo(){
+                return `${this.firstName} ${this.lastName} (${this.age}) / ${this.addr}`;
+            }
+        }
+        const me = new PersonClass('hong', 'gildong', 20, 'seoul');
+        console.log(me.personInfo);
+        
+        // 일반함수로 변환
+        function personClassFunction(first, last, age, arr){
+            this.firstName = first;
+            this.lastName = last;
+            this.age = age;
+            this.addr =addr
+            this.personInfo = function(){
+                return `${this.firstName} ${this.lastName} (${this.age}) / ${this.addr}`;
+            }
+        }
+        const my = new personClassFunction('kim','mingi',18,'seoul');
+        console.log(my);
+        console.log(my.personInfo); //실행이 안되고 함수 자체를 가져옴 ()실행
+        console.log(my.personInfo());
+        
+        // object 객체 => 가장 많이 사용
+        const person = {
+            firstName : '',
+            lastName : '',
+            age : '',
+            address : '',
+            setInfo : function(first, last, age, addr){
+                this.firstName = first;
+                this.lastName = last;
+                this.age = age;
+                this.address = addr;
+            },
+            get personInfo(){
+                return `${this.firstName} ${this.lastName} (${this.age}) / ${this.addr}`;
+            },
+            set setFirstName(first){
+                this.firstName = first;
+            }
+        }
+        person.setInfo('park','minsu',23,'seoul');
+        console.log(person);
+
+        // getter
+        console.log(person.personInfo);
+
+        // setter
+        person.setFirstName = 'lee';  //setter 값 저장
+        person.age = 50;
+        console.log(person);
+        
+        
+    </script>
+</body>
+</html>

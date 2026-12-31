@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        숫자 : <input type="text" id="number">
+        <button id="btn">출력</button>
+        <h3 id="printResult"></h3>
+    </fieldset>
+
+    <script>
+        // input에 숫자만 들어올 수 있게 try~catch로 체크
+        // 숫자가 아니면 printResult = 숫자만 입력해주세요. throw new 예외처리
+        // 숫자가 입력되면 입력된 숫자값에 *2한 결과물 printResult 출력
+        document.getElementById('btn').addEventListener('click',()=>{
+            console.log("시작");
+            
+            let number = document.getElementById('number').value;
+            const printResult = document.getElementById('printResult');
+
+            try{
+                if(isNaN(number)){ // isNaN -> 숫자로 변환을 해보고 판단
+                    throw new Error("숫자만 입력해주세요.");
+                }
+                printResult.innerText=`입력값 : ${number} => 출력값 : ${Number(number)*2}`;
+            }catch(error){
+                console.log(error);
+                console.log(error.name);
+                console.log(error.message);
+                
+                printResult.innerText=error.message;
+            }
+            console.log("종료");
+            
+        })
+    </script>
+</body>
+</html>

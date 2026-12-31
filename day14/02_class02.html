@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Car class</h1>
+
+    <script>
+        // pribate 별도선언
+        class Car{
+            // 멤버변수 선언 #
+            #power = false;
+            #speed = 0;
+
+            constructor(name, year){
+                this.name = name;
+                this.year = year;
+                // 없는값도 생길 수 있음(ex) 맨밑 myCar.model)
+            }
+
+            get power(){
+                return this.#power;
+            }
+            get speed(){
+                return this.#speed;
+            }
+            set speed(value){
+                this.#speed = value;
+            }
+            // 추가할 매서드
+            // 현재 상태 보기
+            status(){
+                console.log(`차량명 ${this.name} (${this.year}) / power : ${this.#power ? "켜짐":"꺼짐"}`);
+            }
+            // 시동 켜기
+            start(){
+                if(this.#power){
+                    console.log("이미 켜진 상태입니다.");
+                }else{
+                    this.#power = true;
+                    console.log("시동이 켜졌습니다.");
+                }
+            }
+            // 시동 끄기
+            stop(){
+                if(!this.#power){
+                    console.log('시동이 꺼진 상태입니다.');
+                }else if(this.#speed>0){
+                    console.log("속도를 멈추고 시동을 꺼주세요.");
+                }else{
+                    this.#power = false;
+                    console.log('시동이 꺼졌습니다.');
+                }
+            }
+            // 속도up
+            speedUp(){
+                if(!this.#power){
+                    console.log('시동을 켜주세요.');
+                    return;
+                }
+                this.#speed += 10;
+                console.log("현재속도 : ",this.#speed);
+            }
+            // 속도 down
+            speedDown(){
+                if(!this.#power){
+                    console.log('시동을 켜주세요.');
+                    return;
+                }
+                this.#speed -= 10;
+                console.log("현재속도 : ",this.#speed);
+            }
+        }
+        const myCar = new Car('sonata','2024');
+        myCar.status();
+        myCar.start();
+        myCar.speedUp();
+        myCar.speedUp();
+        myCar.speedUp();
+        myCar.speedUp();
+        myCar.speedUp();
+        myCar.speedDown();
+        myCar.speedDown();
+        myCar.speedDown();
+        
+        myCar.stop();
+
+        // getter 호출
+        let p = myCar.power;
+        console.log(p);
+        console.log(myCar.speed);
+
+        // setter 값을 저장
+        myCar.speed = 100; //setter에 값이 추가, private한 멤버변수에 저장
+        console.log(myCar.speed);
+        
+        // private한 멤버변수는 볼 수 없음
+
+        // 없던 멤버변수도 값을 넣으면 생김
+        myCar.model = "XG";
+        console.log(myCar);
+
+        // setter가 없으면 값을 바꾸는게 불가능
+        myCar.power =1;
+        console.log(myCar);
+        
+        
+        
+    </script>
+</body>
+</html>

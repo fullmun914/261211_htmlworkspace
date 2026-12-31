@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>성적표</legend>
+        과목 : <input type="text" id="subject"><br>
+        점수 : <input type="text" name="" id="score"><br>
+        <button id="add">추가</button>
+        <button id="btn">출력</button>
+        <button id="reset">비우기</button>
+    </fieldset>
+    <ul id="ul"></ul>
+    <h3 id="h3"></h3>
+
+    <script>
+        // 과목, 점수 입력, 추가 버튼 클릭하면 map 점수 추가
+        // 과목, 점수가 비어있으면, 점수가 범위 내가 아니면 alert
+        // ul -> li로 점수 출력
+        // 출력 버튼 클릭 -> 합계, 평균, pass 출력(평균 80이상)
+        // 추가 이후 input 공간 비워주기
+        // reset 누르면 map도 비우기
+        const map = new Map();
+        function add(){
+            let subject = document.getElementById('subject');
+            let score = document.getElementById('score');
+            if(isBlank(subject.value)){
+                alert("과목칸이 비어있습니다.");
+                subject.value='';
+                subject.focus();
+            }else if(map.has(subject.value)){
+                alert("이미 있는 과목입니다.");
+                subject.value='';
+                subject.focus();
+            }else if(isBlank(score.value)){
+                alert("점수칸이 비어있습니다.");
+                score.value='';
+                score.focus();
+            }else if(score.value<0||score.value>100||isNaN(score.value)){
+                alert("점수값이 이상합니다.");
+                score.value='';
+                score.focus();
+            }else{
+                map.set(subject.value, score.value);
+                document.getElementById('ul').innerHTML+=
+                `<li>${subject.value} : ${score.value}점</li>`;
+                subject.value='';
+                score.value='';
+                subject.focus();
+            }
+        }
+        function result(){
+            let scoreNum = map.values();
+            let hap = 0;
+            for(let s of scoreNum){
+                hap+=s;
+            }
+            let avg = (hap/map.size).toFixed(2);
+            let pass = avg>=80?"합격":"불합격";
+            if(map.size==0){
+                alert("입력된 값이 없습니다.");
+            }else{
+                document.getElementById('h3').innerHTML=
+                `<li>점수 합계 : ${hap}</li>
+                <li>점수 평균 : ${avg}</li>
+                <li>합격 여부 : ${pass}</li>`;
+            }
+        }
+        function isBlank(value){
+            return value==null||value.trim()===''||value==undefined||value==NaN;
+        }
+        document.getElementById('add').addEventListener('click',add);
+        document.getElementById('btn').addEventListener('click',result);
+        document.getElementById('reset').addEventListener('click',()=>{
+            map.clear();
+            document.getElementById('ul').innerHTML='';
+            document.getElementById('h3').innerHTML='';
+        });
+    </script>
+
+    <!-- 선생님 코드
+    <script>
+        const map = new Map();
+        const ul = document.getElementById('ul');
+        const h3 = document.getElementById('h3');
+
+        document.getElementById('reset').addEventListener('click',()=>{
+            // ul.innerHTML='';
+            // h3.innerHTML='';
+            // map.clear();
+
+            location.reload(); // 새로고침
+        })
+
+        document.getElementById('add').addEventListener('click',()=>{
+            const subject = document.getElementById('subject');
+            const score = document.getElementById('score');
+
+            let score1=Number(score.value);
+            if(isBlank(subject)||isBlank(score)){
+                alert("값이 비었습니다");
+                return;
+            }
+            if(isNaN(score.value)||score1<0||score1>100){
+                alert("올바른 점수를 입력해주세요.");
+                score.value='';
+                score.focus();
+            };
+
+            if(map.has(subject.value)){
+                let modify = confirm("이미 있는 과목입니다. 점수를 수정하시겠습니까?");
+                if(modify){
+                    map.set(subject.value,score1);
+                }
+            }else{
+                map.set(subject.value,score1);
+                subject.value='';
+                score.value='';
+                subject.focus();
+                print();
+            }
+            
+        });
+
+        function print(){
+            let str='';
+            map.forEach((v,k)=>str+=`<li>${k} : ${v}</li>`);
+            ul.innerHTML=str;
+        }
+
+        document.getElementById('btn').addEventListener('click',()=>{
+            let sum = 0;
+            map.forEach((v)=>sum+=v);
+            console.log(sum);
+            let avg = (sum/map.size).toFixed(2);
+            let pass = avg>=80?"합격":"불합격";
+
+            h3.innerText=`합계 : ${sum} / 평균 : ${avg} / 평가 : ${pass}`;
+        })
+
+        function isBlank(obj){
+            if(obj.value.trim()==''||obj.value == null){
+                return true;
+            }
+            else false;
+        }
+    </script> -->
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1 span{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+        button 2개준비
+        - 0 +
+        + => 1씩 증가(5까지만 증가)
+        - => 1씩 감소(값이 0이면 더이상 감소 X)
+    -->
+    <button id="decre"> - </button>
+    <span id="number"> 0 </span>
+    <button id="incre"> + </button>
+
+    <h1 id="h1">보이는 글자<span> 안보이는 글자</span></h1>
+
+    <script>
+        // display : none (화면에서 안보이게 설정)
+        // innerText <>값</>을 가져올 때 : 보여지는 글자만 가져옴
+        // textContent : 태그 안쪽(보이지 않는것도)가져옴
+        // innerText : display:none 인 태그도 같이 포함
+
+        const h1 = document.getElementById('h1');
+
+        console.log(h1.innerText);
+        console.log(h1.textContent);
+        console.log(h1.innerHTML);
+        
+
+
+
+        const number = document.getElementById('number');
+        const decre = document.getElementById('decre');
+        const incre = document.getElementById('incre');
+        decre.addEventListener('click',()=>{
+            let currValue = Number(number.innerText);
+            if(currValue<=0){
+                number.innerText=0;
+            }else{
+                number.innerText=currValue-1;
+            }
+        });
+        incre.addEventListener('click',()=>{
+            let currValue = Number(number.innerText);
+            if(currValue>=5){
+                number.innerText=5;
+            }else{
+                number.innerText=currValue+1;
+            }
+        });
+    </script>
+</body>
+</html>

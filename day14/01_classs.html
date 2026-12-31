@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        class : 자바스크립트에서도 클래스 생성이 가능
+    </h1>
+    <!-- 
+        객체의 구조를 표준화 시켜 관리를 쉽게 하기 위한 방법
+        일반 자바스크립트 페이지에서는 잘 안쓰임.
+        react, vue, Angular => js 라이브러리 (썼었음. 지금은 잘 안씀)
+        대형 프로젝트에서 구조잡을 때 주로 사용
+        js로 백앤드 구성시 nest.js, typeScript의 대형 프로젝트에서 사용
+
+        1. 객체 구조 관리가 편함.
+        2. 유지보수 편함
+        3. typeScript에서 주로 사용
+    -->
+
+    <!-- 
+        클래스 생성 문법
+        class 클래스명 {
+            // 생성자 => 1개만 가능
+            constructor(param){
+                멤버변수 정의
+            }
+            // 메서드 정의
+            methodName(param){
+                ...
+            }
+            //getter / setter
+            get name(){
+                return this.name;
+            }
+            set name(value){
+                this.name = value;
+            }
+        }
+
+        new 클래스명();  // 생성자로 객체 생성
+    -->
+
+    <script>
+        // js에서도 클래스의 첫글자는 대문자!!
+        class Car{
+            constructor(name, year){
+                this.name = name;
+                this.year = year;
+                this.model = '';
+            }
+        }
+
+        const myCar = new Car('sonata', 2000);
+        myCar.model = 'XG';
+        console.log(myCar);
+
+        const myCar2 = new Car('그랜저',2020);
+        myCar2.model = 'new';
+        console.log(myCar2);
+
+        const myCar3 = new Car();
+        myCar3.name = 'aaa';
+        myCar3.year = '2020';
+        myCar3.model = 'new';
+        console.log(myCar3.name);
+        
+        
+
+    </script>
+    
+</body>
+</html>
